@@ -12,7 +12,7 @@ env:
 
 jobs:
   # ========================================================================
-  # CI - Ejecuta en Pull Requests y en push a main
+  # CI - Ejecuta en Pull Requests y en push a main/develop
   # ========================================================================
   ci:
     runs-on: ubuntu-latest
@@ -36,13 +36,13 @@ jobs:
         run: npm test
 
       - name: Auditoría de dependencias
-        run: npm audit --audit-level=high || echo "⚠️ Advertencias de auditoría (no bloqueantes)"
+        run: npm audit --audit-level=high || echo "Auditoría completada con advertencias"
 
       - name: Construir imagen Docker
         run: docker build -t agrosensa-landing:ci .
 
   # ========================================================================
-  # CD - Despliegue solo al hacer merge en main
+  # CD - Solo en push a main (después de que CI pase)
   # ========================================================================
   cd:
     runs-on: ubuntu-latest
@@ -61,10 +61,10 @@ jobs:
 
       - name: Construir y publicar imagen
         run: |
-          docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} \
-            -t ghcr.io/${{ github.repository }}:latest .
-          docker push ghcr.io/${{ github.repository }}:${{ github.sha }}
-          docker push ghcr.io/${{ github.repository }}:latest
+          docker build -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} \
+            -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest .
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
       - name: Desplegar en producción (Render)
         run: |
@@ -74,4 +74,6 @@ jobs:
         run: |
           sleep 10
           curl -f -s ${{ secrets.PRODUCTION_URL }}/health || exit 1
+
+      - name: Notificar despliegue exitoso
         run: echo "Despliegue completado en ${{ secrets.PRODUCTION_URL }}"
