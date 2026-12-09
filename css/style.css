@@ -1,0 +1,276 @@
+/* AgroSensa - Estilos CSS */
+:root {
+  --primario: #1B5E20;
+  --secundario: #4A9B3A;
+  --acento: #8C5E2B;
+  --fondo: #F7FBF4;
+  --texto: #222222;
+  --blanco: #FFFFFF;
+  --gris-claro: #E8F5E9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  background-color: var(--primario);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.logo svg {
+  width: 40px;
+  height: 40px;
+}
+
+.nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.nav a:hover {
+  opacity: 0.8;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--primario) 0%, var(--secundario) 100%);
+  color: var(--blanco);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  opacity: 0.95;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #D8E8D0;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Services */
+.services {
+  padding: 60px 0;
+  background-color: var(--blanco);
+}
+
+.services h2 {
+  text-align: center;
+  color: var(--primario);
+  margin-bottom: 3rem;
+  font-size: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  background-color: var(--gris-claro);
+  padding: 30px 25px;
+  border-radius: 10px;
+  border: 1px solid var(--secundario);
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card h3 {
+  color: var(--primario);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* Contact */
+.contact {
+  padding: 60px 0;
+  background-color: var(--fondo);
+}
+
+.contact h2 {
+  text-align: center;
+  color: var(--primario);
+  margin-bottom: 3rem;
+  font-size: 2rem;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.contact-form {
+  background-color: var(--blanco);
+  padding: 35px;
+  border-radius: 10px;
+  border: 1px solid var(--secundario);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--primario);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--secundario);
+}
+
+.btn {
+  background-color: var(--primario);
+  color: var(--blanco);
+  padding: 14px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--secundario);
+}
+
+.contact-info {
+  padding: 35px 20px;
+}
+
+.contact-info p {
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--primario);
+  color: var(--blanco);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.footer p {
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.version {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  font-family: monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+  
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+}

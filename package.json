@@ -1,0 +1,16 @@
+{
+  "name": "agrosensa-landing",
+  "version": "1.0.0",
+  "description": "Landing page de AgroSensa - Monitoreo IoT para viñedos de Colchagua",
+  "private": true,
+  "scripts": {
+    "lint": "eslint js/ tests/ --ext .js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "npx serve ."
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "vitest": "^2.0.0"
+  }
+}
