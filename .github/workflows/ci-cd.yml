@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [ main ]
 
-env:
-  REGISTRY: ghcr.io
-
 jobs:
   # ========================================================================
   # CI - Ejecuta en Pull Requests y en push a main/develop
@@ -37,11 +34,11 @@ jobs:
       - name: Auditoría de dependencias
         run: npm audit --audit-level=high || echo "Auditoría completada con advertencias"
 
-      - name: Construir imagen Docker
+      - name: Construir imagen Docker (verificación)
         run: docker build -t agrosensa-landing:ci .
 
   # ========================================================================
-  # CD - Solo en push a main (después de que CI pase)
+  # CD - Solo en push a main (despliegue en Render)
   # ========================================================================
   cd:
     runs-on: ubuntu-latest
@@ -51,30 +48,13 @@ jobs:
       - name: Checkout del repositorio
         uses: actions/checkout@v4
 
-      - name: Convertir nombre de repositorio a minúsculas
-        run: echo "IMAGE_NAME=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
-
-      - name: Iniciar sesión en GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_PATH }}
-
-      - name: Construir y publicar imagen
-        run: |
-          docker build -t ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }} \
-            -t ghcr.io/${{ env.IMAGE_NAME }}:latest .
-          docker push ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}
-          docker push ghcr.io/${{ env.IMAGE_NAME }}:latest
-
       - name: Desplegar en producción (Render)
         run: |
           curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
 
       - name: Verificar que la URL responde
         run: |
-          sleep 10
+          sleep 15
           curl -f -s ${{ secrets.PRODUCTION_URL }}/health || exit 1
 
       - name: Notificar despliegue exitoso
